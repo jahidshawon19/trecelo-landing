@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trecelo — The modern sample tracking platform built for garment & knitwear manufacturers. Track, approve, and deliver samples faster with full stakeholder visibility." />
+  <meta name="keywords" content="sample tracking, garment manufacturing, knitwear, textile, sample management, production samples" />
+  <meta property="og:title" content="Trecelo — Sample Tracking for Modern Manufacturers" />
+  <meta property="og:description" content="From draft to approved in record time. Trecelo brings buyers, makers, and brands together on one powerful platform." />
+  <meta property="og:type" content="website" />
+  <title>Trecelo — Sample Tracking for Modern Manufacturers</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+            accent: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-slow': 'float 8s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'marquee': 'marquee 30s linear infinite',
+            'marquee2': 'marquee2 30s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            slideUp: {
+              from: { opacity: 0, transform: 'translateY(40px)' },
+              to: { opacity: 1, transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              from: { opacity: 0 },
+              to: { opacity: 1 },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-100%)' },
+            },
+            marquee2: {
+              '0%': { transform: 'translateX(100%)' },
+              '100%': { transform: 'translateX(0%)' },
+            },
+          },
+          backgroundImage: {
+            'hero-gradient': 'radial-gradient(ellipse 80% 80% at 50% -20%, rgba(99,102,241,0.3), rgba(255,255,255,0))',
+            'card-gradient': 'linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(16,185,129,0.04) 100%)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased overflow-x-hidden">
+
+  <!-- ============================================================ -->
+  <!-- NAVBAR -->
+  <!-- ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-110 transition-transform duration-200">
+            <i class="fa-solid fa-layer-group text-white text-sm"></i>
+          </div>
+          <span class="text-xl font-display font-800 text-gray-900">Trecelo</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#features" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Features</a>
+          <a href="#how-it-works" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">How It Works</a>
+          <a href="#pricing" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Pricing</a>
+          <a href="#testimonials" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Customers</a>
+          <a href="#faq" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">FAQ</a>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="#" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors px-4 py-2">Sign In</a>
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-xl">
+            Start Free Trial
+            <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+          <span class="hamburger-icon">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-white border-t border-gray-100 shadow-xl hidden">
+      <div class="max-w-7xl mx-auto px-4 py-6 space-y-4">
+        <a href="#features" class="mobile-link block text-base font-medium text-gray-700 hover:text-brand-600 py-2 transition-colors">Features</a>
+        <a href="#how-it-works" class="mobile-link block text-base font-medium text-gray-700 hover:text-brand-600 py-2 transition-colors">How It Works</a>
+        <a href="#pricing" class="mobile-link block text-base font-medium text-gray-700 hover:text-brand-600 py-2 transition-colors">Pricing</a>
+        <a href="#testimonials" class="mobile-link block text-base font-medium text-gray-700 hover:text-brand-600 py-2 transition-colors">Customers</a>
+        <a href="#faq" class="mobile-link block text-base font-medium text-gray-700 hover:text-brand-600 py-2 transition-colors">FAQ</a>
+        <div class="pt-4 flex flex-col gap-3">
+          <a href="#" class="text-center text-sm font-medium text-gray-600 border border-gray-200 rounded-xl py-2.5 hover:border-brand-400 transition-colors">Sign In</a>
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="btn-primary text-center text-sm font-semibold py-2.5 rounded-xl">Start Free Trial</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- HERO SECTION -->
+  <!-- ============================================================ -->
+  <section class="hero-section relative min-h-screen flex items-center pt-20 overflow-hidden">
+
+    <!-- Background decoration -->
+    <div class="absolute inset-0 hero-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Hero Text -->
+        <div class="text-center lg:text-left" data-aos="fade-up" data-aos-duration="800">
+
+          <div class="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 bg-accent-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-brand-700">Trusted by 200+ garment manufacturers</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-800 text-gray-900 leading-[1.05] tracking-tight mb-6">
+            From Sample to
+            <span class="hero-gradient-text block">Approval, Faster.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
+            Trecelo connects buyers, makers, and brands on one intelligent platform. Track every sample through its lifecycle — from draft to shipped — with zero confusion and total visibility.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+            <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto text-base font-semibold px-8 py-4 rounded-2xl shadow-xl shadow-brand-500/25">
+              Start Free — No Credit Card
+              <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+            <button onclick="openDemoModal()" class="btn-ghost w-full sm:w-auto text-base font-medium px-8 py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer border-0">
+              <span class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-play text-brand-600 text-xs ml-0.5"></i>
+              </span>
+              Watch Demo
+            </button>
+          </div>
+
+          <!-- Social Proof -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 text-sm text-gray-500">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                <div class="avatar-sm bg-indigo-400">JH</div>
+                <div class="avatar-sm bg-emerald-400">SK</div>
+                <div class="avatar-sm bg-rose-400">MR</div>
+                <div class="avatar-sm bg-amber-400">TN</div>
+              </div>
+              <span><strong class="text-gray-900">2,000+</strong> active users</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="flex gap-0.5">
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+              </div>
+              <span><strong class="text-gray-900">4.9/5</strong> average rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual — Real App Screenshot -->
+        <div class="relative" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          <div class="hero-screenshot-wrap animate-float">
+            <!-- Browser chrome -->
+            <div class="browser-bar">
+              <div class="flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-400"></span>
+              </div>
+              <div class="browser-url">sample-tracking-qzpe.onrender.com/dashboard</div>
+              <div class="w-8"></div>
+            </div>
+            <div class="hero-screenshot-img">
+              <img src="screenshots/dashboard.png" alt="Trecelo Dashboard" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Floating notification badges -->
+          <div class="floating-badge badge-top-right animate-float-slow" style="animation-delay: 1s;">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+            <span class="text-xs font-semibold text-gray-800">Sample #AE-2024-001 Approved!</span>
+          </div>
+          <div class="floating-badge badge-bottom-left animate-float-slow" style="animation-delay: 2s;">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-file-export text-brand-500"></i>
+              <div>
+                <div class="text-xs font-semibold text-gray-800">Excel Export Ready</div>
+                <div class="text-[10px] text-gray-500">8 samples exported</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-xs text-gray-400 font-medium">Scroll to explore</span>
+      <i class="fa-solid fa-chevron-down text-gray-300 text-sm"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BRAND LOGOS MARQUEE -->
+  <!-- ============================================================ -->
+  <section class="py-14 bg-gray-50 border-y border-gray-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+      <p class="text-sm font-medium text-gray-400 tracking-widest uppercase">Trusted by teams at leading brands</p>
+    </div>
+    <div class="logos-track-wrapper">
+      <div class="logos-track">
+        <!-- Duplicate set for seamless loop -->
+        <div class="brand-pill"><i class="fa-solid fa-shirt"></i> H&M Group</div>
+        <div class="brand-pill"><i class="fa-solid fa-tag"></i> Zara Studio</div>
+        <div class="brand-pill"><i class="fa-solid fa-star"></i> Calvin Klein</div>
+        <div class="brand-pill"><i class="fa-solid fa-crown"></i> Tommy H.</div>
+        <div class="brand-pill"><i class="fa-solid fa-circle-dot"></i> American Eagle</div>
+        <div class="brand-pill"><i class="fa-solid fa-leaf"></i> Primark</div>
+        <div class="brand-pill"><i class="fa-solid fa-gem"></i> Marks & Spencer</div>
+        <div class="brand-pill"><i class="fa-solid fa-award"></i> Next PLC</div>
+        <div class="brand-pill"><i class="fa-solid fa-shirt"></i> H&M Group</div>
+        <div class="brand-pill"><i class="fa-solid fa-tag"></i> Zara Studio</div>
+        <div class="brand-pill"><i class="fa-solid fa-star"></i> Calvin Klein</div>
+        <div class="brand-pill"><i class="fa-solid fa-crown"></i> Tommy H.</div>
+        <div class="brand-pill"><i class="fa-solid fa-circle-dot"></i> American Eagle</div>
+        <div class="brand-pill"><i class="fa-solid fa-leaf"></i> Primark</div>
+        <div class="brand-pill"><i class="fa-solid fa-gem"></i> Marks & Spencer</div>
+        <div class="brand-pill"><i class="fa-solid fa-award"></i> Next PLC</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FEATURES SECTION -->
+  <!-- ============================================================ -->
+  <section id="features" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+        <div class="section-badge mb-4">Platform Features</div>
+        <h2 class="section-title mb-5">Everything your team needs to<br class="hidden md:block" /> ship samples on time</h2>
+        <p class="section-desc">Built from the ground up for garment and knitwear manufacturers, Trecelo handles every step of the sample lifecycle with precision.</p>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Feature 1 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon-wrap bg-brand-50 text-brand-600">
+            <i class="fa-solid fa-timeline text-xl"></i>
+          </div>
+          <h3 class="feature-title">Sample Lifecycle Tracking</h3>
+          <p class="feature-desc">Follow every sample from Draft → Pending → Approved or Rejected. Visual status badges keep every stakeholder on the same page, instantly.</p>
+          <div class="feature-tags">
+            <span class="tag">Draft</span>
+            <span class="tag">Pending</span>
+            <span class="tag tag-green">Approved</span>
+            <span class="tag tag-red">Rejected</span>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="feature-icon-wrap bg-emerald-50 text-emerald-600">
+            <i class="fa-solid fa-eye text-xl"></i>
+          </div>
+          <h3 class="feature-title">Role-Based Access Control</h3>
+          <p class="feature-desc">Buyers see only their brand's samples. Makers see only their assigned tasks. Admins control everything. Zero data leakage, maximum focus.</p>
+          <div class="role-pills">
+            <div class="role-pill admin"><i class="fa-solid fa-shield-halved text-xs"></i> Admin</div>
+            <div class="role-pill maker"><i class="fa-solid fa-hard-hat text-xs"></i> Maker</div>
+            <div class="role-pill buyer"><i class="fa-solid fa-briefcase text-xs"></i> Buyer</div>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="feature-icon-wrap bg-amber-50 text-amber-600">
+            <i class="fa-solid fa-images text-xl"></i>
+          </div>
+          <h3 class="feature-title">Rich Media Documentation</h3>
+          <p class="feature-desc">Upload front, back, and unlimited challenge images per sample. Attach spec sheets and PDF documents. Full lightbox viewer built in.</p>
+          <div class="feature-media-grid">
+            <div class="media-thumb bg-indigo-100"><i class="fa-solid fa-image text-brand-400 text-xs"></i></div>
+            <div class="media-thumb bg-emerald-100"><i class="fa-solid fa-image text-emerald-400 text-xs"></i></div>
+            <div class="media-thumb bg-amber-100"><i class="fa-solid fa-file-pdf text-amber-400 text-xs"></i></div>
+            <div class="media-thumb bg-rose-100"><i class="fa-solid fa-plus text-rose-400 text-xs"></i></div>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon-wrap bg-purple-50 text-purple-600">
+            <i class="fa-solid fa-chart-mixed text-xl"></i>
+          </div>
+          <h3 class="feature-title">Live Analytics Dashboard</h3>
+          <p class="feature-desc">Doughnut, bar, line, and pie charts give you instant visibility into your pipeline. Monitor status distributions, buyer activity, and monthly trends.</p>
+          <div class="mini-chart-bars">
+            <div style="height:30%"></div>
+            <div style="height:55%"></div>
+            <div style="height:40%"></div>
+            <div style="height:75%"></div>
+            <div style="height:60%"></div>
+            <div style="height:90%"></div>
+            <div style="height:70%"></div>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="feature-icon-wrap bg-cyan-50 text-cyan-600">
+            <i class="fa-solid fa-file-arrow-down text-xl"></i>
+          </div>
+          <h3 class="feature-title">One-Click Export</h3>
+          <p class="feature-desc">Export filtered sample reports to PDF (landscape A4) or Excel (formatted, auto-width columns with alternating row colors) in a single click.</p>
+          <div class="export-options">
+            <div class="export-btn pdf"><i class="fa-solid fa-file-pdf"></i> Export PDF</div>
+            <div class="export-btn xlsx"><i class="fa-solid fa-file-excel"></i> Export XLSX</div>
+          </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="feature-icon-wrap bg-rose-50 text-rose-600">
+            <i class="fa-solid fa-magnifying-glass text-xl"></i>
+          </div>
+          <h3 class="feature-title">Smart Search & Filters</h3>
+          <p class="feature-desc">Find any sample in milliseconds. Search by style number, buyer, type, or color. Filter by status with pill selectors. Paginated, debounced, and instant.</p>
+          <div class="search-demo">
+            <div class="search-bar-demo">
+              <i class="fa-solid fa-search text-gray-400 text-xs"></i>
+              <span class="text-xs text-gray-400">Search samples...</span>
+            </div>
+            <div class="filter-pills-demo">
+              <span class="fpill active">All</span>
+              <span class="fpill">Draft</span>
+              <span class="fpill">Approved</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 7 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon-wrap bg-teal-50 text-teal-600">
+            <i class="fa-solid fa-users-gear text-xl"></i>
+          </div>
+          <h3 class="feature-title">Maker & Buyer Onboarding</h3>
+          <p class="feature-desc">Admins create accounts for buyers and makers in seconds. Assign brands, set roles, upload profile photos — all from a clean, guided form.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Auto-creates login credentials</li>
+            <li><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Profile picture management</li>
+            <li><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Brand assignment in bulk</li>
+          </ul>
+        </div>
+
+        <!-- Feature 8 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="feature-icon-wrap bg-orange-50 text-orange-600">
+            <i class="fa-solid fa-globe text-xl"></i>
+          </div>
+          <h3 class="feature-title">Global Brand Management</h3>
+          <p class="feature-desc">Manage brands from 120+ countries with flag emojis and logo uploads. Showcase your brand portfolio with the auto-scrolling dashboard carousel.</p>
+          <div class="country-flags">
+            <span class="flag-pill">🇧🇩 Bangladesh</span>
+            <span class="flag-pill">🇩🇪 Germany</span>
+            <span class="flag-pill">🇺🇸 USA</span>
+            <span class="flag-pill">🇫🇷 France</span>
+          </div>
+        </div>
+
+        <!-- Feature 9 -->
+        <div class="feature-card feature-card-highlight" data-aos="fade-up" data-aos-delay="160">
+          <div class="feature-icon-wrap bg-white/20 text-white">
+            <i class="fa-solid fa-shield-check text-xl"></i>
+          </div>
+          <h3 class="feature-title text-white">Enterprise-Grade Security</h3>
+          <p class="feature-desc text-white/80">CSRF protection, SQL injection prevention, XSS auto-escaping, and query-level access control ensure your sensitive product data stays safe.</p>
+          <ul class="feature-list">
+            <li class="text-white/90"><i class="fa-solid fa-check text-emerald-300 text-xs"></i> Role-enforced data isolation</li>
+            <li class="text-white/90"><i class="fa-solid fa-check text-emerald-300 text-xs"></i> Secure file upload validation</li>
+            <li class="text-white/90"><i class="fa-solid fa-check text-emerald-300 text-xs"></i> Full Django security stack</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- HOW IT WORKS -->
+  <!-- ============================================================ -->
+  <section id="how-it-works" class="py-24 lg:py-32 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+        <div class="section-badge mb-4">Workflow</div>
+        <h2 class="section-title mb-5">Sample lifecycle in 4 simple steps</h2>
+        <p class="section-desc">A clear, repeatable process that eliminates back-and-forth emails and gives every team member clarity on what happens next.</p>
+      </div>
+
+      <div class="relative">
+        <!-- Connecting line (desktop) -->
+        <div class="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 z-0"></div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="step-num">1</div>
+            <div class="step-icon-wrap">
+              <i class="fa-solid fa-pen-to-square text-2xl text-brand-600"></i>
+            </div>
+            <h3 class="step-title">Create Sample</h3>
+            <p class="step-desc">Makers create a sample record with style number, specs, front/back images, challenge photos, and tech documents.</p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="step-num">2</div>
+            <div class="step-icon-wrap">
+              <i class="fa-solid fa-paper-plane text-2xl text-amber-500"></i>
+            </div>
+            <h3 class="step-title">Submit for Review</h3>
+            <p class="step-desc">Change status from Draft to Pending. The buyer is automatically scoped to see the sample in their dashboard.</p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="step-num">3</div>
+            <div class="step-icon-wrap">
+              <i class="fa-solid fa-user-check text-2xl text-purple-600"></i>
+            </div>
+            <h3 class="step-title">Buyer Reviews</h3>
+            <p class="step-desc">Buyers view full sample details including all images and documents. Admin or maker moves status to Approved or Rejected.</p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="step-num">4</div>
+            <div class="step-icon-wrap">
+              <i class="fa-solid fa-box-open text-2xl text-emerald-600"></i>
+            </div>
+            <h3 class="step-title">Export & Archive</h3>
+            <p class="step-desc">Generate PDF or Excel reports of any filtered sample set. Approved samples are archived for future reference and audits.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- DEMO / SCREENSHOTS -->
+  <!-- ============================================================ -->
+  <section id="demo" class="py-24 lg:py-32 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+        <div class="section-badge mb-4">Product Preview</div>
+        <h2 class="section-title mb-5">A platform your team will<br class="hidden md:block" /> actually enjoy using</h2>
+        <p class="section-desc">Clean, modern, and fast. Trecelo is designed for real manufacturing teams — not enterprise complexity.</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex flex-wrap justify-center gap-2 mb-10" data-aos="fade-up">
+        <button class="tab-btn active" onclick="switchTab(this, 'tab-dashboard')">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-samples')">
+          <i class="fa-solid fa-shirt"></i> Sample List
+        </button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-detail')">
+          <i class="fa-solid fa-file-lines"></i> Sample Detail
+        </button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-buyers')">
+          <i class="fa-solid fa-users"></i> Buyers
+        </button>
+        <button class="tab-btn" onclick="switchTab(this, 'tab-brands')">
+          <i class="fa-solid fa-tags"></i> Brands
+        </button>
+      </div>
+
+      <!-- Tab Panels — Real Screenshots -->
+      <div class="screen-frame" data-aos="zoom-in" data-aos-duration="600">
+        <div class="screen-browser-bar">
+          <div class="flex gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            <span class="w-3 h-3 rounded-full bg-green-400"></span>
+          </div>
+          <div class="screen-url" id="screen-url">sample-tracking-qzpe.onrender.com/dashboard</div>
+          <div class="w-20"></div>
+        </div>
+
+        <div id="tab-dashboard" class="screen-content active-tab">
+          <img src="screenshots/dashboard.png" alt="Trecelo Dashboard — live stats, brand carousel and charts" class="screenshot-img" loading="lazy" />
+        </div>
+
+        <div id="tab-samples" class="screen-content">
+          <img src="screenshots/sample-list.png" alt="Trecelo Sample List — search, filter, export" class="screenshot-img" loading="lazy" />
+        </div>
+
+        <div id="tab-detail" class="screen-content">
+          <img src="screenshots/sample-detail.png" alt="Trecelo Sample Detail — images, specs, status" class="screenshot-img" loading="lazy" />
+        </div>
+
+        <div id="tab-buyers" class="screen-content">
+          <img src="screenshots/buyer-list.png" alt="Trecelo Buyer Management" class="screenshot-img" loading="lazy" />
+        </div>
+
+        <div id="tab-brands" class="screen-content">
+          <img src="screenshots/brand-list.png" alt="Trecelo Brand Management" class="screenshot-img" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Login preview strip -->
+      <div class="mt-16 grid md:grid-cols-2 gap-6 items-center" data-aos="fade-up">
+        <div>
+          <h3 class="font-display text-2xl font-700 text-gray-900 mb-3">Beautiful from the very first screen</h3>
+          <p class="text-gray-500 leading-relaxed mb-5">The login experience sets the tone. Clean split-screen design with a feature list on the left and a focused sign-in form on the right — buyers and makers feel at home immediately.</p>
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors">
+            Try the live app <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+        </div>
+        <div class="screen-frame" data-aos="zoom-in">
+          <div class="screen-browser-bar">
+            <div class="flex gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-red-400"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+              <span class="w-3 h-3 rounded-full bg-green-400"></span>
+            </div>
+            <div class="screen-url">sample-tracking-qzpe.onrender.com/login</div>
+            <div class="w-20"></div>
+          </div>
+          <img src="screenshots/login.png" alt="Trecelo Login Page" class="screenshot-img" loading="lazy" />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BENEFITS SECTION -->
+  <!-- ============================================================ -->
+  <section class="py-24 lg:py-32 bg-gray-950 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+            <i class="fa-solid fa-rocket text-brand-400 text-xs"></i>
+            <span class="text-sm font-medium text-gray-300">Why teams love Trecelo</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-800 leading-tight mb-6">
+            Stop chasing samples.<br />
+            <span class="text-brand-400">Start shipping them.</span>
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-10">
+            Before Trecelo, sample approvals happened over WhatsApp, email threads, and shared drives. Versions got lost. Buyers got confused. Deadlines slipped. Now everything happens in one place.
+          </p>
+
+          <div class="space-y-5">
+            <div class="benefit-row" data-aos="fade-up" data-aos-delay="0">
+              <div class="benefit-icon"><i class="fa-solid fa-bolt text-brand-400"></i></div>
+              <div>
+                <div class="text-base font-semibold text-white mb-1">60% faster approval cycles</div>
+                <div class="text-sm text-gray-400">Structured workflows replace email chaos. Buyers always know what's waiting for them.</div>
+              </div>
+            </div>
+            <div class="benefit-row" data-aos="fade-up" data-aos-delay="80">
+              <div class="benefit-icon"><i class="fa-solid fa-eye-slash text-emerald-400"></i></div>
+              <div>
+                <div class="text-base font-semibold text-white mb-1">Zero data leakage between buyers</div>
+                <div class="text-sm text-gray-400">Query-level isolation ensures each buyer sees only their brand's samples — never a competitor's.</div>
+              </div>
+            </div>
+            <div class="benefit-row" data-aos="fade-up" data-aos-delay="160">
+              <div class="benefit-icon"><i class="fa-solid fa-chart-line text-amber-400"></i></div>
+              <div>
+                <div class="text-base font-semibold text-white mb-1">Real-time pipeline visibility</div>
+                <div class="text-sm text-gray-400">Managers see live charts of pending vs approved samples, never waiting for a status update email.</div>
+              </div>
+            </div>
+            <div class="benefit-row" data-aos="fade-up" data-aos-delay="240">
+              <div class="benefit-icon"><i class="fa-solid fa-file-export text-purple-400"></i></div>
+              <div>
+                <div class="text-base font-semibold text-white mb-1">Instant, professional reports</div>
+                <div class="text-sm text-gray-400">One-click PDF or Excel exports replace hours of manual spreadsheet preparation before buyer meetings.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-5" data-aos="fade-left">
+          <div class="stat-dark-card" data-aos="zoom-in" data-aos-delay="0">
+            <div class="stat-dark-num counter" data-target="60">0</div>
+            <div class="stat-dark-suffix">%</div>
+            <div class="stat-dark-label">Faster approval cycles</div>
+          </div>
+          <div class="stat-dark-card accent-card" data-aos="zoom-in" data-aos-delay="80">
+            <div class="stat-dark-num counter" data-target="2000">0</div>
+            <div class="stat-dark-suffix">+</div>
+            <div class="stat-dark-label">Active users worldwide</div>
+          </div>
+          <div class="stat-dark-card" data-aos="zoom-in" data-aos-delay="160">
+            <div class="stat-dark-num counter" data-target="98">0</div>
+            <div class="stat-dark-suffix">%</div>
+            <div class="stat-dark-label">Customer satisfaction</div>
+          </div>
+          <div class="stat-dark-card accent-card" data-aos="zoom-in" data-aos-delay="240">
+            <div class="stat-dark-num counter" data-target="120">0</div>
+            <div class="stat-dark-suffix">+</div>
+            <div class="stat-dark-label">Countries supported</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PRICING SECTION -->
+  <!-- ============================================================ -->
+  <section id="pricing" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-6" data-aos="fade-up">
+        <div class="section-badge mb-4">Pricing</div>
+        <h2 class="section-title mb-5">Simple, transparent pricing<br class="hidden md:block" /> that scales with you</h2>
+        <p class="section-desc">No hidden fees. No surprise charges. Start free and grow as your team does.</p>
+      </div>
+
+      <!-- Billing Toggle -->
+      <div class="flex items-center justify-center gap-4 mb-14" data-aos="fade-up">
+        <span class="text-sm font-medium text-gray-600">Monthly</span>
+        <button id="billingToggle" class="billing-toggle" onclick="toggleBilling(this)">
+          <span class="toggle-knob"></span>
+        </button>
+        <span class="text-sm font-medium text-gray-600">Annual <span class="bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-0.5 rounded-full ml-1">Save 25%</span></span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+        <!-- Starter -->
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-desc">Perfect for small teams just getting started with sample tracking.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-price monthly-price">29</span>
+            <span class="pricing-price annual-price hidden">22</span>
+            <span class="pricing-period">/mo</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Up to 5 users</li>
+            <li><i class="fa-solid fa-check"></i> 500 samples / month</li>
+            <li><i class="fa-solid fa-check"></i> 3 buyer accounts</li>
+            <li><i class="fa-solid fa-check"></i> PDF & Excel export</li>
+            <li><i class="fa-solid fa-check"></i> 5 GB media storage</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Custom branding</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> API access</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Priority support</li>
+          </ul>
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="pricing-btn-outline">Get Started Free</a>
+        </div>
+
+        <!-- Professional (Popular) -->
+        <div class="pricing-card pricing-featured" data-aos="fade-up" data-aos-delay="100">
+          <div class="pricing-popular-badge">Most Popular</div>
+          <div class="pricing-plan text-white">Professional</div>
+          <div class="pricing-desc text-white/70">For growing teams handling multiple brands and high sample volumes.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency text-white">$</span>
+            <span class="pricing-price text-white monthly-price">79</span>
+            <span class="pricing-price text-white annual-price hidden">59</span>
+            <span class="pricing-period text-white/60">/mo</span>
+          </div>
+          <ul class="pricing-features pricing-features-white">
+            <li><i class="fa-solid fa-check"></i> Up to 25 users</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited samples</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited buyer accounts</li>
+            <li><i class="fa-solid fa-check"></i> PDF & Excel export</li>
+            <li><i class="fa-solid fa-check"></i> 50 GB media storage</li>
+            <li><i class="fa-solid fa-check"></i> Custom branding</li>
+            <li><i class="fa-solid fa-check"></i> API access</li>
+            <li class="disabled text-white/40"><i class="fa-solid fa-xmark"></i> Dedicated support</li>
+          </ul>
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="pricing-btn-white">Start Free Trial</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="pricing-plan">Enterprise</div>
+          <div class="pricing-desc">For large manufacturers with complex workflows and compliance needs.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-price monthly-price">199</span>
+            <span class="pricing-price annual-price hidden">149</span>
+            <span class="pricing-period">/mo</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited users</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited samples</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited everything</li>
+            <li><i class="fa-solid fa-check"></i> PDF & Excel export</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited storage</li>
+            <li><i class="fa-solid fa-check"></i> Custom branding</li>
+            <li><i class="fa-solid fa-check"></i> Full API access</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated support</li>
+          </ul>
+          <a href="#" class="pricing-btn-outline">Contact Sales</a>
+        </div>
+      </div>
+
+      <p class="text-center text-sm text-gray-400 mt-10" data-aos="fade-up">
+        All plans include a <strong class="text-gray-600">14-day free trial</strong>. No credit card required.
+        <a href="#faq" class="text-brand-600 hover:underline ml-1">See FAQ</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TESTIMONIALS -->
+  <!-- ============================================================ -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+        <div class="section-badge mb-4">Testimonials</div>
+        <h2 class="section-title mb-5">Loved by manufacturing<br class="hidden md:block" /> teams worldwide</h2>
+        <p class="section-desc">Hear from the people who track hundreds of samples every month with Trecelo.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Before Trecelo, we were managing 200+ samples across WhatsApp groups and shared Google Drives. Versions were everywhere. Now everything is in one place and our buyers actually love it."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-brand-500">SA</div>
+            <div>
+              <div class="testimonial-name">Sarah Ahmed</div>
+              <div class="testimonial-role">Merchandising Director · Apex Knitwear</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card testimonial-featured">
+          <div class="testimonial-stars text-amber-300">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text text-white/90">"The role-based access is a game changer. Our buyers from H&M and Zara each see only their samples — never crossed wires. The export to PDF/Excel feature saves us hours before every buyer meeting."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-white/20 text-white border border-white/30">MR</div>
+            <div>
+              <div class="testimonial-name text-white">Mohammed Rahman</div>
+              <div class="testimonial-role text-white/60">CEO · Bengal Garments Ltd.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"The dashboard analytics give me a live snapshot of our entire production pipeline. I can see pending vs approved samples at a glance. My team spends less time on status meetings now."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-emerald-500">JK</div>
+            <div>
+              <div class="testimonial-name">Jannat Khan</div>
+              <div class="testimonial-role">Production Manager · DK Fashions</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Setting up new buyers takes 2 minutes. We assign their brands, they get credentials, and they're in. The buyer-side experience is clean and simple — they don't need training at all."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-amber-500">TN</div>
+            <div>
+              <div class="testimonial-name">Tasneem Noor</div>
+              <div class="testimonial-role">IT Manager · Sinha Textile</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"The image gallery with lightbox is brilliant. Buyers can see front, back, and challenge photos in full resolution. Rejection reasons are now visual and clear, cutting our revision rounds in half."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-purple-500">LP</div>
+            <div>
+              <div class="testimonial-name">Laura Petrov</div>
+              <div class="testimonial-role">Senior Buyer · EuroFashion GmbH</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"We track 300+ samples across 15 brands simultaneously. The search and filter system is instant — we find any sample by style number in under 2 seconds. It has genuinely changed how we work."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar bg-rose-500">RK</div>
+            <div>
+              <div class="testimonial-name">Rafiq Karim</div>
+              <div class="testimonial-role">Head of Sampling · Noorjahan Group</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CTA MID-PAGE -->
+  <!-- ============================================================ -->
+  <section class="py-20 bg-gradient-to-br from-brand-600 to-brand-800 relative overflow-hidden">
+    <div class="cta-bg-orb cta-orb-1" aria-hidden="true"></div>
+    <div class="cta-bg-orb cta-orb-2" aria-hidden="true"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-aos="zoom-in">
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-800 text-white leading-tight mb-6">
+        Ready to transform your<br class="hidden sm:block" /> sample workflow?
+      </h2>
+      <p class="text-brand-200 text-lg mb-10 max-w-2xl mx-auto">
+        Join 200+ manufacturers who ship samples faster, keep buyers happy, and eliminate tracking chaos — all with Trecelo.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="w-full sm:w-auto bg-white text-brand-700 font-semibold px-8 py-4 rounded-2xl hover:bg-brand-50 transition-all duration-200 shadow-xl shadow-brand-900/30 hover:-translate-y-0.5 text-base">
+          Start Free — No Credit Card
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+        <a href="#demo" class="w-full sm:w-auto text-white border border-white/30 font-medium px-8 py-4 rounded-2xl hover:bg-white/10 transition-all duration-200 text-base">
+          Watch Demo <i class="fa-solid fa-play ml-2 text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FAQ -->
+  <!-- ============================================================ -->
+  <section id="faq" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="section-badge mb-4">FAQ</div>
+        <h2 class="section-title mb-5">Questions we get all the time</h2>
+        <p class="section-desc">Everything you need to know before getting started.</p>
+      </div>
+
+      <div class="space-y-3" data-aos="fade-up">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What is a "sample" in Trecelo's context?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>A sample is a physical prototype of a garment or textile product (like a pair of jeans, a polo shirt, or a knitwear piece) that is created by a manufacturer and submitted to a buyer for approval before mass production begins. Trecelo tracks each sample's full lifecycle — from creation through approval or rejection.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does role-based access work?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>There are three roles: <strong>Admin</strong> (sees everything, manages users), <strong>Maker</strong> (sees only samples they're assigned to, can create/edit samples), and <strong>Buyer</strong> (sees only samples tagged to their assigned brands, read-only). Each role gets a filtered, focused experience — no noise, no data from other teams.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can multiple buyers share the same brand?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Multiple buyers can be assigned to the same brand (e.g., two H&M reps seeing the same brand's samples). Conversely, a single buyer can be assigned to multiple brands. The visibility system handles all combinations gracefully.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What file types can I upload?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>For images: JPEG, PNG, WebP, AVIF. For documents: PDF, DOCX, and most common formats. Images are validated using Pillow (header checks), not just file extension, preventing malicious uploads.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does PDF/Excel export work?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Export respects your currently active search and status filters. If you're viewing "Pending" samples for H&M, the export contains exactly those samples. PDF exports are landscape A4 with professional borders and headers. Excel exports include formatted headers, alternating row colors, and auto-fitted column widths.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is there a free trial?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — all plans include a <strong>14-day free trial</strong> with no credit card required. You get full access to all features of your chosen plan during the trial. After 14 days, you can continue by adding a payment method or downgrade to a free tier.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I self-host Trecelo?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Enterprise plan customers can request an on-premise or private cloud deployment. The platform is built on Django with PostgreSQL, making it straightforward to deploy on your own infrastructure. Contact our sales team for licensing details.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What happens to my data if I cancel?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Your data remains accessible for 30 days after cancellation, during which you can export everything. After 30 days, data is permanently deleted from our servers. We provide a full data export in JSON and CSV formats on request.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FINAL CTA -->
+  <!-- ============================================================ -->
+  <section class="py-24 lg:py-32 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="zoom-in">
+
+      <div class="final-cta-card">
+        <div class="w-16 h-16 bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-brand-500/30">
+          <i class="fa-solid fa-layer-group text-white text-2xl"></i>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-800 text-gray-900 leading-tight mb-5">
+          Track your first sample<br class="hidden sm:block" /> in under 5 minutes.
+        </h2>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto mb-10">
+          No setup fees. No contracts. No complexity. Just a clean system that your whole team will use from day one.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto text-base font-semibold px-10 py-4 rounded-2xl shadow-xl shadow-brand-500/25">
+            Get Started Free
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+          <a href="#" class="w-full sm:w-auto text-gray-600 font-medium px-8 py-4 rounded-2xl border border-gray-200 hover:border-gray-300 hover:bg-white transition-all duration-200 text-base">
+            Schedule a Demo
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-6 mt-10 text-sm text-gray-400">
+          <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>14-day free trial</span>
+          <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>No credit card required</span>
+          <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Cancel anytime</span>
+          <span><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Full data export</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <footer class="bg-gray-950 text-gray-400 py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-2.5 mb-5">
+            <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-white text-sm"></i>
+            </div>
+            <span class="text-xl font-display font-800 text-white">Trecelo</span>
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+            The modern sample tracking platform built for garment and knitwear manufacturers. From draft to delivered — all in one place.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5 uppercase tracking-wider">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#features" class="footer-link">Features</a></li>
+            <li><a href="#pricing" class="footer-link">Pricing</a></li>
+            <li><a href="#demo" class="footer-link">Demo</a></li>
+            <li><a href="#" class="footer-link">Changelog</a></li>
+            <li><a href="#" class="footer-link">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5 uppercase tracking-wider">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link">About</a></li>
+            <li><a href="#" class="footer-link">Blog</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Press Kit</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-5 uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">Cookie Policy</a></li>
+            <li><a href="#" class="footer-link">Security</a></li>
+            <li><a href="#" class="footer-link">GDPR</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="border-t border-gray-800 pt-10 mb-10">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="text-base font-semibold text-white mb-1">Stay in the loop</div>
+            <div class="text-sm text-gray-400">Get product updates, tips, and industry news — no spam.</div>
+          </div>
+          <div class="flex w-full md:w-auto gap-2">
+            <input type="email" placeholder="your@email.com" class="newsletter-input" />
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-500">© 2026 Trecelo. All rights reserved.</p>
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          All systems operational
+          <a href="#" class="text-gray-400 hover:text-white transition-colors ml-2">Status page →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top hidden" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- ============================================================ -->
+  <!-- DEMO VIDEO MODAL                                             -->
+  <!-- ============================================================ -->
+  <div id="demoModal" class="demo-modal" role="dialog" aria-modal="true" aria-label="Product demo video">
+    <div class="demo-modal-backdrop" onclick="closeDemoModal()"></div>
+    <div class="demo-modal-frame">
+      <!-- Close button -->
+      <button class="demo-modal-close" onclick="closeDemoModal()" aria-label="Close demo">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <!-- iframe — loads demo-video.html on open, unloads on close to stop playback -->
+      <iframe id="demoIframe" src="" title="Trecelo Product Demo" allowfullscreen
+              class="demo-modal-iframe"></iframe>
+    </div>
+  </div>
+
+  <!-- AOS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="app.js"></script>
+
+  <style>
+    /* ── Demo Modal ── */
+    .demo-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .demo-modal.open {
+      opacity: 1; pointer-events: auto;
+    }
+    .demo-modal-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .demo-modal-frame {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1100px;
+      aspect-ratio: 16/9;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 120px rgba(0,0,0,0.7);
+      transform: scale(0.93) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .demo-modal.open .demo-modal-frame {
+      transform: scale(1) translateY(0);
+    }
+    .demo-modal-iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+    .demo-modal-close {
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(0,0,0,0.5); color: #fff;
+      font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .demo-modal-close:hover { background: rgba(0,0,0,0.8); transform: scale(1.1); }
+
+    @media (max-width: 600px) {
+      .demo-modal { padding: 12px; }
+      .demo-modal-frame { border-radius: 12px; }
+    }
+  </style>
+
+  <script>
+    function openDemoModal() {
+      const modal  = document.getElementById('demoModal');
+      const iframe = document.getElementById('demoIframe');
+      iframe.src = 'demo-video.html';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDemoModal() {
+      const modal  = document.getElementById('demoModal');
+      const iframe = document.getElementById('demoIframe');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      // small delay so close animation plays before iframe unloads
+      setTimeout(() => { iframe.src = ''; }, 320);
+    }
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDemoModal();
+    });
+  </script>
+</body>
+</html>

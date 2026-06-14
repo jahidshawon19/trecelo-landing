@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trecelo — Product Demo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;font-family:'Inter',system-ui,sans-serif;overflow:hidden;color:#fff;-webkit-tap-highlight-color:transparent}
+
+/* ═══════════════════════════════════════════
+   PLAYER SHELL
+═══════════════════════════════════════════ */
+.player{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#000;user-select:none}
+
+/* ═══════════════════════════════════════════
+   SLIDE CONTAINER
+═══════════════════════════════════════════ */
+.slides{position:relative;flex:1;overflow:hidden;min-height:0}
+.slide{
+  position:absolute;inset:0;
+  display:flex;align-items:stretch;
+  opacity:0;pointer-events:none;
+  transition:none;
+}
+.slide.active{opacity:1;pointer-events:auto}
+.slide.fade-in {animation:fadeIn  .5s ease-out forwards}
+.slide.fade-out{animation:fadeOut .3s ease-in  forwards}
+@keyframes fadeIn {from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+/* ═══════════════════════════════════════════
+   SCENE BACKGROUNDS
+═══════════════════════════════════════════ */
+.slide-intro  {background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f172a 100%)}
+.slide-dark   {background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
+.slide-light  {background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 100%)}
+.slide-cta    {background:linear-gradient(135deg,#4f46e5 0%,#312e81 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+
+/* ═══════════════════════════════════════════
+   LAYOUTS  (mobile-first)
+═══════════════════════════════════════════ */
+
+/* ── Centre panel (intro / cta) ── */
+.center-panel{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:20px 16px 12px;
+  width:100%;overflow-y:auto;
+  justify-content:center;
+}
+
+/* ── Two-column slides ──
+   Mobile: text top, screenshot bottom
+   Desktop: side by side
+── */
+.two-col{
+  position:relative;z-index:1;
+  display:flex;
+  flex-direction:column;   /* mobile: stack */
+  width:100%;height:100%;
+}
+
+.text-pane{
+  flex:0 0 auto;
+  padding:16px 18px 10px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  overflow:hidden;
+}
+.shot-pane{
+  flex:1;min-height:0;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:0 12px 8px;
+  overflow:hidden;
+}
+
+/* ═══════════════════════════════════════════
+   BROWSER FRAME
+═══════════════════════════════════════════ */
+.screen-wrap{
+  width:100%;height:100%;
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 16px 48px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;
+}
+.screen-bar{
+  flex-shrink:0;
+  display:flex;align-items:center;
+  padding:7px 10px;background:#1e293b;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  gap:8px;
+  min-height:30px;
+}
+.dots{display:flex;gap:5px;flex-shrink:0}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot-r{background:#ef4444}.dot-y{background:#eab308}.dot-g{background:#22c55e}
+.url-txt{
+  flex:1;min-width:0;
+  font-size:10px;color:rgba(255,255,255,.38);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-align:center;
+}
+.screen-img{
+  flex:1;min-height:0;
+  width:100%;object-fit:cover;object-position:top;
+  display:block;
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);
+  border-radius:100px;padding:4px 12px;
+  font-size:11px;font-weight:600;color:#a5b4fc;
+  letter-spacing:.05em;text-transform:uppercase;
+  animation:slideUp .4s ease-out both;
+  white-space:nowrap;flex-shrink:0;width:fit-content;
+}
+.badge.green  {background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.badge.amber  {background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.35);color:#fbbf24}
+.badge.purple {background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.35);color:#c4b5fd}
+.badge.teal   {background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+
+.h1{font-size:clamp(26px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.h2{font-size:clamp(18px,3.5vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.sub{
+  font-size:clamp(11px,1.5vw,15px);
+  color:rgba(255,255,255,.5);line-height:1.55;margin-top:6px;
+}
+.sub.dark{color:#64748b}
+.accent{color:#818cf8}
+.accent-g{color:#34d399}
+
+/* ═══════════════════════════════════════════
+   CHIPS
+═══════════════════════════════════════════ */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:8px;font-size:clamp(10px,1.3vw,13px);font-weight:500;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.75);
+  animation:slideUp .4s ease-out both;white-space:nowrap;
+}
+.chip i{font-size:11px}
+
+/* ═══════════════════════════════════════════
+   STATS ROW
+═══════════════════════════════════════════ */
+.stats-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stat-pill{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:8px 12px;text-align:center;min-width:64px;
+  animation:scaleIn .4s ease-out both;
+}
+.stat-pill .num{font-size:clamp(18px,3vw,26px);font-weight:800;line-height:1}
+.stat-pill .lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px}
+
+/* ═══════════════════════════════════════════
+   FEATURE LIST
+═══════════════════════════════════════════ */
+.feat-list{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.feat-list li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:clamp(10px,1.4vw,13px);color:rgba(255,255,255,.8);
+  animation:slideUp .4s ease-out both;line-height:1.4;
+}
+.feat-list li i{font-size:11px;color:#34d399;flex-shrink:0;margin-top:2px}
+
+/* ═══════════════════════════════════════════
+   CTA BUTTON
+═══════════════════════════════════════════ */
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#4f46e5;
+  font-size:clamp(13px,2vw,16px);font-weight:700;
+  padding:12px 28px;border-radius:50px;
+  text-decoration:none;margin-top:18px;
+  animation:pulse-cta 2s ease-in-out infinite, slideUp .5s ease-out both;
+}
+@keyframes pulse-cta{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}
+  50%{box-shadow:0 0 0 12px rgba(255,255,255,.0)}
+}
+.trust-row{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;
+  font-size:clamp(10px,1.3vw,13px);color:rgba(255,255,255,.38);
+  justify-content:center;
+  animation:slideUp .5s .55s ease-out both;
+}
+.trust-row span i{color:#34d399;margin-right:5px}
+
+/* ═══════════════════════════════════════════
+   LOGO ICON
+═══════════════════════════════════════════ */
+.logo-icon{
+  width:clamp(52px,8vw,72px);
+  height:clamp(52px,8vw,72px);
+  background:#6366f1;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  box-shadow:0 12px 40px rgba(99,102,241,.5);
+  animation:floatY 4s ease-in-out infinite;
+}
+.logo-icon i{font-size:clamp(20px,4vw,28px);color:#fff}
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════ */
+.progress-bar-wrap{height:3px;background:rgba(255,255,255,.1);flex-shrink:0}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a5b4fc);width:0%;transition:width .1s linear}
+
+/* ═══════════════════════════════════════════
+   CONTROLS BAR
+═══════════════════════════════════════════ */
+.controls{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(12px);flex-shrink:0;
+  min-height:48px;
+}
+.ctrl-btn{
+  width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.1);color:#fff;font-size:11px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;flex-shrink:0;touch-action:manipulation;
+}
+.ctrl-btn:hover{background:rgba(255,255,255,.22)}
+.ctrl-btn.primary{background:#6366f1;width:38px;height:38px;font-size:13px}
+.ctrl-btn.primary:hover{background:#4f46e5}
+
+.slide-label{font-size:11px;color:rgba(255,255,255,.38);margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.slide-dots{display:flex;gap:5px;flex-shrink:0}
+.sdot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.22);cursor:pointer;
+  transition:all .2s;border:none;touch-action:manipulation;
+}
+.sdot.active{background:#6366f1;width:16px;border-radius:3px}
+.time-label{font-size:11px;color:rgba(255,255,255,.35);flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* stagger delays */
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.27s}
+.d4{animation-delay:.38s}.d5{animation-delay:.50s}.d6{animation-delay:.62s}
+
+/* ═══════════════════════════════════════════
+   SWIPE HINT  (mobile only)
+═══════════════════════════════════════════ */
+.swipe-hint{
+  display:none;
+  position:absolute;bottom:56px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.55);border-radius:20px;
+  padding:5px 14px;font-size:11px;color:rgba(255,255,255,.45);
+  pointer-events:none;white-space:nowrap;z-index:10;
+  animation:fadeOut 1s 3s ease-in forwards;
+}
+
+/* ═══════════════════════════════════════════
+   TABLET  ≥ 600px
+═══════════════════════════════════════════ */
+@media(min-width:600px){
+  .text-pane{padding:20px 24px 12px}
+  .shot-pane{padding:0 16px 12px}
+  .controls{gap:10px;padding:8px 18px}
+  .slide-label{display:block}
+  .swipe-hint{display:none!important}
+}
+
+/* ═══════════════════════════════════════════
+   DESKTOP  ≥ 800px — side by side
+═══════════════════════════════════════════ */
+@media(min-width:800px){
+  .two-col{flex-direction:row;align-items:stretch}
+  /* always: text left, screenshot right */
+  .two-col .text-pane{flex:0 0 38%;padding:28px 24px 20px 28px;justify-content:center;overflow:visible}
+  .two-col .shot-pane{flex:1;padding:20px 24px 20px 8px;align-items:center}
+  /* reversed slides: text right, shot left */
+  .two-col.rev{flex-direction:row-reverse}
+  .two-col.rev .text-pane{padding:28px 28px 20px 16px}
+  .two-col.rev .shot-pane{padding:20px 8px 20px 24px}
+
+  .center-panel{padding:32px 40px}
+  .feat-list li{font-size:14px}
+  .sub{font-size:clamp(13px,1.4vw,16px)}
+  .stat-pill .num{font-size:24px}
+  .sdot{width:6px;height:6px}
+  .sdot.active{width:20px}
+}
+
+/* ═══════════════════════════════════════════
+   SMALL PHONE  ≤ 400px  — tighten further
+═══════════════════════════════════════════ */
+@media(max-width:400px){
+  .text-pane{padding:12px 14px 8px}
+  .shot-pane{padding:0 10px 6px}
+  .h2{font-size:17px}
+  .sub{font-size:11px}
+  .badge{font-size:10px;padding:3px 10px}
+  .feat-list{gap:4px}
+  .stats-row{gap:6px}
+  .stat-pill{padding:6px 10px;min-width:56px}
+  .chips{gap:4px}
+  .chip{padding:4px 9px;font-size:10px}
+  .controls{padding:6px 10px;gap:6px}
+  .ctrl-btn{width:28px;height:28px;font-size:10px}
+  .ctrl-btn.primary{width:32px;height:32px}
+  .time-label{display:none}
+  .slide-label{display:none}
+  /* hide dots beyond 5 on tiny screens */
+  .sdot:nth-child(n+6){display:none}
+  .swipe-hint{display:block}
+}
+</style>
+</head>
+<body>
+<div class="player" id="player">
+  <div class="slides" id="slides">
+
+    <!-- ══ 0 · INTRO ════════════════════════════════════════════ -->
+    <div class="slide slide-intro active" data-duration="4500">
+      <div class="orb" style="width:400px;height:400px;background:rgba(99,102,241,.22);top:-100px;right:-60px"></div>
+      <div class="orb" style="width:280px;height:280px;background:rgba(16,185,129,.1);bottom:-60px;left:-40px"></div>
+      <div class="center-panel">
+        <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="badge d1" style="margin-bottom:12px">
+          <span style="width:6px;height:6px;background:#34d399;border-radius:50%"></span>
+          Product Walkthrough
+        </div>
+        <div class="h1" style="animation:slideUp .6s .1s ease-out both">
+          Meet <span class="accent">Trecelo</span>
+        </div>
+        <div class="sub" style="max-width:400px;margin:10px auto 0;animation:slideUp .6s .22s ease-out both">
+          The modern sample tracking platform built for garment &amp; knitwear manufacturers.
+        </div>
+        <div class="chips" style="justify-content:center;margin-top:14px">
+          <div class="chip d2"><i class="fa-solid fa-shirt"></i> Sample Lifecycle</div>
+          <div class="chip d3"><i class="fa-solid fa-eye"></i> Role-Based Access</div>
+          <div class="chip d4"><i class="fa-solid fa-chart-mixed"></i> Live Analytics</div>
+          <div class="chip d5"><i class="fa-solid fa-file-arrow-down"></i> PDF &amp; Excel</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 1 · DASHBOARD ════════════════════════════════════════ -->
+    <div class="slide slide-light" data-duration="6500">
+      <div class="two-col">
+        <div class="text-pane">
+          <div class="badge green d1" style="margin-bottom:10px"><i class="fa-solid fa-gauge-high"></i> Dashboard</div>
+          <div class="h2 d2" style="color:#0f172a">Your pipeline<br/><span style="color:#6366f1">at a glance</span></div>
+          <div class="sub dark d3">Real-time stats, 4 interactive charts, and a scrolling brand carousel — everything visible the moment you log in.</div>
+          <div class="stats-row">
+            <div class="stat-pill d4" style="border-color:rgba(99,102,241,.3)">
+              <div class="num" style="color:#6366f1">8</div><div class="lbl" style="color:#64748b">Samples</div>
+            </div>
+            <div class="stat-pill d4" style="border-color:rgba(16,185,129,.3)">
+              <div class="num" style="color:#10b981">3</div><div class="lbl" style="color:#64748b">Approved</div>
+            </div>
+            <div class="stat-pill d5" style="border-color:rgba(245,158,11,.3)">
+              <div class="num" style="color:#f59e0b">3</div><div class="lbl" style="color:#64748b">Pending</div>
+            </div>
+            <div class="stat-pill d5" style="border-color:rgba(239,68,68,.3)">
+              <div class="num" style="color:#ef4444">1</div><div class="lbl" style="color:#64748b">Rejected</div>
+            </div>
+          </div>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">sample-tracking-qzpe.onrender.com/dashboard</div>
+            </div>
+            <img class="screen-img" src="screenshots/dashboard.png" alt="Dashboard"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 2 · SAMPLE LIST ══════════════════════════════════════ -->
+    <div class="slide slide-dark" data-duration="6500">
+      <div class="two-col rev">
+        <div class="text-pane">
+          <div class="badge d1" style="margin-bottom:10px"><i class="fa-solid fa-shirt"></i> Sample List</div>
+          <div class="h2 d2">Search. Filter.<br/><span class="accent">Export.</span></div>
+          <div class="sub d3">Find any sample in under 2 seconds — debounced search, status pills, one-click PDF or Excel export.</div>
+          <ul class="feat-list">
+            <li class="d4"><i class="fa-solid fa-check"></i> Search by style number, buyer, type, color</li>
+            <li class="d4"><i class="fa-solid fa-check"></i> Status pills — Draft · Pending · Approved</li>
+            <li class="d5"><i class="fa-solid fa-check"></i> Export to landscape PDF or formatted Excel</li>
+            <li class="d5"><i class="fa-solid fa-check"></i> Buyers see only their brand's samples</li>
+          </ul>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">sample-tracking-qzpe.onrender.com/samples</div>
+            </div>
+            <img class="screen-img" src="screenshots/sample-list.png" alt="Sample List"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 3 · SAMPLE DETAIL ════════════════════════════════════ -->
+    <div class="slide slide-light" data-duration="7000">
+      <div class="two-col">
+        <div class="text-pane">
+          <div class="badge amber d1" style="margin-bottom:10px"><i class="fa-solid fa-file-lines"></i> Sample Detail</div>
+          <div class="h2 d2" style="color:#0f172a">Every spec,<br/><span style="color:#f59e0b">every image</span></div>
+          <div class="sub dark d3">Front &amp; back photos, unlimited challenge images, spec docs, yarn &amp; GSM — all in one documented view.</div>
+          <ul class="feat-list" style="margin-top:8px">
+            <li class="d4" style="color:#374151"><i class="fa-solid fa-check"></i> Front &amp; back images with lightbox viewer</li>
+            <li class="d4" style="color:#374151"><i class="fa-solid fa-check"></i> Unlimited challenge / problem photos</li>
+            <li class="d5" style="color:#374151"><i class="fa-solid fa-check"></i> Attached spec documents (PDF / DOCX)</li>
+            <li class="d5" style="color:#374151"><i class="fa-solid fa-check"></i> Status badge · Edit &amp; Delete controls</li>
+          </ul>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">…/samples/AE-2024-001</div>
+            </div>
+            <img class="screen-img" src="screenshots/sample-detail.png" alt="Sample Detail"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 4 · BUYERS ═══════════════════════════════════════════ -->
+    <div class="slide slide-dark" data-duration="6000">
+      <div class="two-col rev">
+        <div class="text-pane">
+          <div class="badge teal d1" style="margin-bottom:10px"><i class="fa-solid fa-users"></i> Buyers</div>
+          <div class="h2 d2">Buyers see only<br/><span class="accent-g">their brands.</span></div>
+          <div class="sub d3">Create accounts, assign brands, and buyers will only ever see samples tagged to their brands. Zero leakage.</div>
+          <ul class="feat-list">
+            <li class="d4"><i class="fa-solid fa-check"></i> One-click buyer creation with credentials</li>
+            <li class="d4"><i class="fa-solid fa-check"></i> Multi-brand assignment per buyer</li>
+            <li class="d5"><i class="fa-solid fa-check"></i> Query-level data isolation</li>
+            <li class="d5"><i class="fa-solid fa-check"></i> Buyers export their own sample reports</li>
+          </ul>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">sample-tracking-qzpe.onrender.com/buyers</div>
+            </div>
+            <img class="screen-img" src="screenshots/buyer-list.png" alt="Buyers"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 5 · BRANDS ═══════════════════════════════════════════ -->
+    <div class="slide slide-light" data-duration="6000">
+      <div class="two-col">
+        <div class="text-pane">
+          <div class="badge purple d1" style="margin-bottom:10px"><i class="fa-solid fa-tags"></i> Brands</div>
+          <div class="h2 d2" style="color:#0f172a">120+ countries.<br/><span style="color:#7c3aed">Every brand.</span></div>
+          <div class="sub dark d3">Brand logos, country flags, and origin tracking. All brands auto-scroll in the dashboard carousel.</div>
+          <ul class="feat-list" style="margin-top:8px">
+            <li class="d4" style="color:#374151"><i class="fa-solid fa-check"></i> Brand logo upload &amp; display</li>
+            <li class="d4" style="color:#374151"><i class="fa-solid fa-check"></i> Country of origin with flag emojis</li>
+            <li class="d5" style="color:#374151"><i class="fa-solid fa-check"></i> Style count per brand at a glance</li>
+            <li class="d5" style="color:#374151"><i class="fa-solid fa-check"></i> Dashboard brand carousel auto-scroll</li>
+          </ul>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">sample-tracking-qzpe.onrender.com/brands</div>
+            </div>
+            <img class="screen-img" src="screenshots/brand-list.png" alt="Brands"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 6 · LOGIN ════════════════════════════════════════════ -->
+    <div class="slide slide-dark" data-duration="5500">
+      <div class="two-col rev">
+        <div class="text-pane">
+          <div class="badge d1" style="margin-bottom:10px"><i class="fa-solid fa-shield-check"></i> Secure Access</div>
+          <div class="h2 d2">Role-based<br/><span class="accent">from login.</span></div>
+          <div class="sub d3">Three distinct roles — each with a perfectly scoped experience. Clean login, zero onboarding friction.</div>
+          <div class="chips" style="margin-top:12px">
+            <div class="chip d4" style="background:rgba(99,102,241,.2);border-color:rgba(99,102,241,.3);color:#a5b4fc">
+              <i class="fa-solid fa-shield-halved"></i> Admin
+            </div>
+            <div class="chip d4" style="background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3);color:#fcd34d">
+              <i class="fa-solid fa-hard-hat"></i> Maker
+            </div>
+            <div class="chip d5" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:#6ee7b7">
+              <i class="fa-solid fa-briefcase"></i> Buyer
+            </div>
+          </div>
+        </div>
+        <div class="shot-pane">
+          <div class="screen-wrap">
+            <div class="screen-bar">
+              <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+              <div class="url-txt">sample-tracking-qzpe.onrender.com/login</div>
+            </div>
+            <img class="screen-img" src="screenshots/login.png" alt="Login"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 7 · CTA ═══════════════════════════════════════════════ -->
+    <div class="slide slide-cta" data-duration="0">
+      <div class="orb" style="width:400px;height:400px;background:rgba(255,255,255,.05);top:-120px;right:-80px"></div>
+      <div class="orb" style="width:280px;height:280px;background:rgba(16,185,129,.08);bottom:-60px;left:-40px"></div>
+      <div class="center-panel">
+        <div class="logo-icon" style="background:rgba(255,255,255,.15);box-shadow:0 12px 40px rgba(0,0,0,.3)">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="h1" style="animation:slideUp .6s .05s ease-out both">
+          Ready to track your<br/>first sample?
+        </div>
+        <div class="sub" style="max-width:380px;margin:10px auto 0;animation:slideUp .6s .18s ease-out both">
+          Join 200+ manufacturers who ship samples faster and keep buyers happy — all with Trecelo.
+        </div>
+        <a href="https://sample-tracking-qzpe.onrender.com/" target="_blank" rel="noopener" class="cta-btn">
+          <i class="fa-solid fa-rocket"></i>
+          Get Started Free
+          <i class="fa-solid fa-arrow-right" style="font-size:11px"></i>
+        </a>
+        <div class="trust-row">
+          <span><i class="fa-solid fa-check"></i>14-day free trial</span>
+          <span><i class="fa-solid fa-check"></i>No credit card</span>
+          <span><i class="fa-solid fa-check"></i>Cancel anytime</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slides -->
+
+  <!-- Swipe hint for touch devices -->
+  <div class="swipe-hint" id="swipeHint">← swipe to navigate →</div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="ctrl-btn primary" id="playBtn" aria-label="Play/Pause"><i class="fa-solid fa-pause"></i></button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    <span class="slide-label" id="slideLabel">Intro</span>
+    <div class="slide-dots" id="dotRow"></div>
+    <span class="time-label" id="timeLabel">0:00</span>
+  </div>
+
+</div><!-- /player -->
+
+<script>
+const allSlides  = Array.from(document.querySelectorAll('.slide'));
+const fill       = document.getElementById('progressFill');
+const playBtn    = document.getElementById('playBtn');
+const prevBtn    = document.getElementById('prevBtn');
+const nextBtn    = document.getElementById('nextBtn');
+const dotRow     = document.getElementById('dotRow');
+const slideLabel = document.getElementById('slideLabel');
+const timeLabel  = document.getElementById('timeLabel');
+
+const LABELS = ['Intro','Dashboard','Sample List','Sample Detail','Buyers','Brands','Login','Get Started'];
+const LAST   = allSlides.length - 1;
+
+let current = 0;
+let playing = true;
+let elapsed = 0;
+let lastTs  = null;
+
+/* ── build dots ── */
+allSlides.forEach((_,i) => {
+  const d = document.createElement('button');
+  d.className = 'sdot' + (i===0?' active':'');
+  d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+  d.addEventListener('click', () => goTo(i));
+  dotRow.appendChild(d);
+});
+
+function getDur(i){
+  const v = parseInt(allSlides[i].dataset.duration||'5000');
+  return v === 0 ? 99999999 : v;   // 0 = hold indefinitely (CTA)
+}
+
+function syncDots(){
+  dotRow.querySelectorAll('.sdot').forEach((d,i) => d.classList.toggle('active', i===current));
+}
+function syncLabel(){ slideLabel.textContent = LABELS[current]||''; }
+
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+}
+function totalElapsed(){
+  let t=0; for(let i=0;i<current;i++) t+=getDur(i); return t+elapsed;
+}
+
+function activate(i){
+  // outgoing
+  const prev = allSlides[current];
+  prev.classList.remove('active','fade-in');
+  prev.classList.add('fade-out');
+  setTimeout(()=>prev.classList.remove('fade-out'),350);
+
+  current = ((i%allSlides.length)+allSlides.length)%allSlides.length;
+  elapsed = 0; lastTs = null;
+  fill.style.width = '0%';
+
+  const next = allSlides[current];
+  next.classList.add('active','fade-in');
+  setTimeout(()=>next.classList.remove('fade-in'),550);
+
+  syncDots(); syncLabel();
+}
+
+function goTo(i){ activate(i); }
+
+/* ── tick loop ── */
+function tick(ts){
+  if(lastTs===null) lastTs=ts;
+  const dt = ts-lastTs; lastTs=ts;
+
+  if(playing){
+    elapsed += dt;
+    const dur = getDur(current);
+    fill.style.width = Math.min(elapsed/dur*100,100)+'%';
+    timeLabel.textContent = fmtTime(totalElapsed());
+
+    if(current < LAST && elapsed >= dur){
+      activate(current+1);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ── controls ── */
+playBtn.addEventListener('click',()=>{
+  playing=!playing;
+  playBtn.querySelector('i').className = playing?'fa-solid fa-pause':'fa-solid fa-play';
+  if(playing) lastTs=null;
+});
+prevBtn.addEventListener('click',()=>{ activate(current>0?current-1:LAST); });
+nextBtn.addEventListener('click',()=>{ activate(current<LAST?current+1:0); });
+
+/* ── keyboard ── */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); nextBtn.click(); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); prevBtn.click(); }
+  if(e.key==='p'||e.key==='k') playBtn.click();
+});
+
+/* ── touch swipe ── */
+let tx0=null, ty0=null;
+document.addEventListener('touchstart',e=>{ tx0=e.touches[0].clientX; ty0=e.touches[0].clientY; },{passive:true});
+document.addEventListener('touchend',e=>{
+  if(tx0===null) return;
+  const dx=e.changedTouches[0].clientX-tx0;
+  const dy=e.changedTouches[0].clientY-ty0;
+  if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>40){
+    dx<0 ? nextBtn.click() : prevBtn.click();
+  }
+  tx0=null; ty0=null;
+},{passive:true});
+
+/* ── hide swipe hint after first swipe ── */
+const hint = document.getElementById('swipeHint');
+document.addEventListener('touchend',()=>{ if(hint) hint.style.display='none'; },{once:true});
+
+syncLabel();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
